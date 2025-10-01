@@ -1,0 +1,88 @@
+::selection {
+  background-color: #fec260;
+}
+
+body {
+  font-family: "PT Sans Caption", sans-serif;
+  background-color: #f7ecde;
+}
+
+h1 {
+  font-family: "Pacifico", cursive;
+  margin: 0 !important;
+  position: relative;
+  width: fit-content;
+}
+
+h1::before {
+  content: "";
+  width: 100%;
+  height: 30%;
+  background-color: #fec260;
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  transition: all 0.3s;
+}
+
+h1:hover::before {
+  height: 65%;
+}
+
+h2 {
+  font-family: "Righteous", sans-serif;
+  margin: 0 !important;
+
+  background: linear-gradient(90deg, #3ea55c, #7fa952, #b2ac4a, #cddc39);
+
+  /* Clip background to text */
+  background-clip: text; /* Standard */
+  -webkit-background-clip: text; /* Safari/Chrome */
+
+  /* Make text transparent so gradient shows */
+  color: transparent; /* Standard */
+  -webkit-text-fill-color: transparent; /* Safari/Chrome */
+}
+
+.content .container .content-info .bookmarker-inputs input:focus {
+  box-shadow: 0 0 0 0.25rem rgba(254, 194, 96, 0.3);
+  border: 1px solid #fec260;
+}
+
+.content .container .content-info .bookmarker-inputs button {
+  background-color: #d1512d;
+  transition: all 0.3s;
+}
+
+.content .container .content-info .bookmarker-inputs button:hover {
+  background-color: #bb4120;
+}
+
+.content .container .content-info {
+  border-top: 2px dotted black !important;
+
+  border-bottom: 2px dotted black !important;
+}
+
+.display-data .container .row table tbody tr td .my-btn-success {
+  background-color: #9eb23b;
+  border-color: #9eb23b;
+  transition: all 0.3s;
+}
+
+.display-data .container .row table tbody tr td .my-btn-success:hover {
+  background-color: #8a9e23;
+  border-color: #6e8018;
+}
+
+.display-data .container .row table tbody tr td .my-btn-danger {
+  background-color: #eb1d36;
+  transition: all 0.3s;
+}
+
+.display-data .container .row table tbody tr td .my-btn-danger:hover {
+  background-color: #d30820;
+  border-color: #ba081d;
+}

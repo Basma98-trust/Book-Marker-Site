@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Link Fonts CDNS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=PT+Sans+Caption:wght@400;700&family=Pacifico&family=Righteous&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Link Font Awesome Icons -->
+    <link rel="stylesheet" href="./css/all.min.css" />
+    <!-- Link CSS BootStrap -->
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+    <!-- Link Main Style Sheet -->
+    <link rel="stylesheet" href="./css/style.css" />
+    <title>Bookmark Site</title>
+  </head>
+  <body>
+    <section class="content py-5 text-center">
+      <div class="container">
+        <div
+          class="title py-5 d-flex flex-wrap justify-content-center align-items-center"
+        >
+          <h1 class="display-5">Bookmarker</h1>
+        </div>
+        <div class="content-info border-top border-bottom">
+          <h2 class="py-3 h4 pt-4">
+            <i class="fa-solid fa-bookmark"></i> Bookmark your favorite sites
+            <i class="fa-solid fa-bookmark"></i>
+          </h2>
+          <div
+            class="bookmarker-inputs text-start d-flex flex-wrap flex-column justify-content-between align-items-center gap-1 py-4"
+          >
+            <div class="mb-4 w-100">
+              <label for="siteName" class="form-label fw-semibold"
+                ><i class="fa-solid fa-book-bookmark"></i> Site Name</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="siteName"
+                placeholder="Bookmark Name"
+              />
+            </div>
+
+            <div class="mb-4 w-100">
+              <label for="siteURL" class="form-label fw-semibold"
+                ><i class="fa-solid fa-link"></i> Site URL</label
+              >
+              <input
+                type="url"
+                class="form-control"
+                id="siteURL"
+                placeholder="Website URL"
+              />
+            </div>
+
+            <button onclick="addSite()" class="btn btn-danger px-5">Submit</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="display-data py-1">
+      <div class="container">
+        <div class="row">
+          <table class="table">
+            <thead class="bg-white">
+              <tr>
+                <th class="text-center p-2">Index</th>
+                <th class="text-center p-2">Website Name</th>
+                <th class="text-center p-2">Visit</th>
+                <th class="text-center p-2">Delete</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white text-center" id="rowData"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <!-- Link JS BootStrap -->
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <!-- Link Main Js File -->
+    <script src="./js/main.js"></script>
+  </body>
+</html>
