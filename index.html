@@ -34,16 +34,37 @@
           <div
             class="bookmarker-inputs text-start d-flex flex-wrap flex-column justify-content-between align-items-center gap-1 py-4"
           >
-            <div class="mb-4 w-100">
+            <!-- <div class="mb-4 w-100">
               <label for="siteName" class="form-label fw-semibold"
                 ><i class="fa-solid fa-book-bookmark"></i> Site Name</label
               >
               <input
+                oninput="isSiteInputsValid(siteRegex.siteNameRegex, this)"
                 type="text"
                 class="form-control"
                 id="siteName"
                 placeholder="Bookmark Name"
               />
+              <p class="fs-6 text-danger fw-medium mt-2 d-none">You Must Entered at least 3 Characters</p>
+            </div> -->
+
+            <div class="mb-4 w-100">
+              <label for="siteName" class="form-label fw-semibold">
+                <i class="fa-solid fa-book-bookmark"></i> Site Name
+              </label>
+
+              <input
+                oninput="isSiteInputsValid(siteRegex.siteNameRegex, this)"
+                type="text"
+                class="form-control"
+                id="siteName"
+                placeholder="Bookmark Name"
+                required
+              />
+
+              <p class="fs-6 text-danger fw-medium mt-2 d-none">
+                You must enter at least 3 English letters.
+              </p>
             </div>
 
             <div class="mb-4 w-100">
@@ -51,14 +72,20 @@
                 ><i class="fa-solid fa-link"></i> Site URL</label
               >
               <input
+                oninput="isSiteInputsValid(siteRegex.siteURLRegex,this)"
                 type="url"
                 class="form-control"
                 id="siteURL"
                 placeholder="Website URL"
               />
+              <p class="fs-6 text-danger fw-medium mt-2 d-none">
+                You Must Entered a Valid URL
+              </p>
             </div>
 
-            <button onclick="addSite()" class="btn btn-danger px-5">Submit</button>
+            <button onclick="addSite()" class="btn btn-danger px-5">
+              Submit
+            </button>
           </div>
         </div>
       </div>

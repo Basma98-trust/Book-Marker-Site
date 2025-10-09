@@ -10,23 +10,28 @@ if (localStorage.getItem("sitesList")) {
 }
 
 function addSite() {
-  // Create Site
-  var siteData = {
-    name: siteNameInput.value,
-    url: siteURLInput.value,
-  };
+  if (
+    isSiteInputsValid(siteRegex.siteNameRegex, siteNameInput) &&
+    isSiteInputsValid(siteRegex.siteURLRegex, siteURLInput)
+  ) {
+    // Create Site
+    var siteData = {
+      name: siteNameInput.value,
+      url: siteURLInput.value,
+    };
 
-  // push site in siteslist array
-  sitesList.push(siteData);
+    // push site in siteslist array
+    sitesList.push(siteData);
 
-  //   then store it in local storage
-  localStorage.setItem("sitesList", JSON.stringify(sitesList));
+    //   then store it in local storage
+    localStorage.setItem("sitesList", JSON.stringify(sitesList));
 
-  // loop over all sites and display them
-  displaySite(sitesList);
+    // loop over all sites and display them
+    displaySite(sitesList);
 
-  // reset all inputs after adding site
-  resetAllInputs();
+    // reset all inputs after adding site
+    resetAllInputs();
+  }
 }
 
 function displaySite(targetArray) {
@@ -61,6 +66,9 @@ function displaySite(targetArray) {
 function resetAllInputs() {
   siteNameInput.value = "";
   siteURLInput.value = "";
+
+  siteNameInput.classList.remove("is-valid", "is-invalid");
+  siteURLInput.classList.remove("is-valid", "is-invalid");
 }
 
 function deleteSite(index) {
@@ -71,4 +79,26 @@ function deleteSite(index) {
 
   // loop over all products and display them
   displaySite(sitesList);
+}
+
+var siteRegex = {
+  siteNameRegex: /^[A-Za-z]{3,}$/,
+  siteURLRegex: /^https?:\/\/(www\.)?[-a-zA-Z0-9@:%._+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()!@:%_+.~#?&//=]*)$/,
+};
+
+function isSiteInputsValid(regex, siteInputElement) {
+  if (regex.test(siteInputElement.value)) {
+    siteInputElement.classList.add("is-valid");
+    siteInputElement.classList.remove("is-invalid");
+
+     siteInputElement.nextElementSibling.classList.replace("d-block", "d-none");
+
+   
+    return true;
+  } else {
+    siteInputElement.classList.add("is-invalid");
+    siteInputElement.classList.remove("is-valid");
+    siteInputElement.nextElementSibling.classList.replace("d-none", "d-block");
+    return false;
+  }
 }

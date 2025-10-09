@@ -51,6 +51,19 @@ h2 {
   border: 1px solid #fec260;
 }
 
+.content .container .content-info .bookmarker-inputs input.is-valid,
+.content .container .content-info .bookmarker-inputs input.is-valid:focus {
+  box-shadow: none !important;
+  border-color: #198754 !important;
+}
+
+
+.content .container .content-info .bookmarker-inputs input.is-invalid,
+.content .container .content-info .bookmarker-inputs input.is-invalid:focus {
+  box-shadow: none !important;
+  border-color: #DC3545 !important;
+}
+
 .content .container .content-info .bookmarker-inputs button {
   background-color: #d1512d;
   transition: all 0.3s;
